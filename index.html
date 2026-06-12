@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ledgerlight | Bills, subscriptions, and savings made clear</title>
+    <meta
+      name="description"
+      content="A calm budget website that shows what's due this month, what has been handled, and how to build a savings plan."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Budget dashboard</p>
+          <h1>Ledgerlight</h1>
+        </div>
+        <div class="topbar-meta">
+          <span id="monthLabel" class="month-chip">June 2026</span>
+          <span class="status-pill">Calm, clear, current</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="hero panel panel--hero reveal">
+          <div class="hero-copy">
+            <p class="eyebrow">This month at a glance</p>
+            <h2>See what you still owe, what is already handled, and what still needs to be saved.</h2>
+            <p class="hero-text">
+              A visual checklist for bills, subscriptions, and savings goals. Edit each field
+              directly, and the plan updates as you go.
+            </p>
+
+            <div class="summary-grid" id="summaryGrid" aria-live="polite"></div>
+          </div>
+
+          <div class="hero-dial">
+            <div class="dial" id="spendDial" aria-label="Budget progress dial">
+              <div class="dial__inner">
+                <span class="dial__label">Handled</span>
+                <strong id="handledAmount">$0</strong>
+                <span id="handledMeta">of $0 tracked</span>
+              </div>
+            </div>
+            <div class="hero-note">
+              <strong id="nextDueLabel">Next due: --</strong>
+              <span id="nextDueMeta">No items loaded yet.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--wide reveal">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Visual checklist</p>
+                <h3>What is due this month</h3>
+              </div>
+            <span class="section-subtle">Edit the amount, due date, and status inline</span>
+            </div>
+            <div class="list" id="billList"></div>
+          </section>
+
+        <aside class="stack">
+          <section class="panel reveal">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Subscriptions</p>
+                <h3>Recurring charges</h3>
+              </div>
+              <span class="section-subtle">Adjust charges and next billing dates</span>
+            </div>
+            <div class="subscription-list" id="subscriptionList"></div>
+          </section>
+
+          <section class="panel reveal">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Savings plan</p>
+                <h3>Build a path, even if the goal is vague</h3>
+              </div>
+            </div>
+
+            <div class="savings-ring" id="savingsRing" aria-label="Savings progress">
+              <div class="savings-ring__inner">
+                <span class="eyebrow">Saved so far</span>
+                <strong id="savingsAmount">$0</strong>
+                <span id="savingsPercent">0% complete</span>
+              </div>
+            </div>
+
+            <div class="savings-stats">
+              <div>
+                <span>Target</span>
+                <strong id="targetLabel">$0</strong>
+              </div>
+              <div>
+                <span>Monthly set-aside</span>
+                <strong id="monthlyLabel">$0</strong>
+              </div>
+            </div>
+
+            <form class="goal-form" id="goalForm">
+              <label>
+                Goal amount
+                <input id="targetInput" type="number" min="0" step="50" inputmode="decimal" />
+              </label>
+              <label>
+                Saved now
+                <input id="savedInput" type="number" min="0" step="25" inputmode="decimal" />
+              </label>
+              <label>
+                Months to save
+                <input id="monthsInput" type="number" min="1" step="1" inputmode="numeric" />
+              </label>
+            </form>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <p>
+          A simple monthly money map: due dates, subscription charges, and a savings plan all in one place.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
