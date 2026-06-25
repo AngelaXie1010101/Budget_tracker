@@ -344,6 +344,10 @@ button {
   .stack {
     padding-left: 20px;
   }
+
+  .stack > .panel {
+    padding: 30px;
+  }
 }
 
 .list,
@@ -706,6 +710,10 @@ button {
   .panel--hero,
   .panel--wide {
     padding: 20px;
+  }
+
+  .stack > .panel {
+    padding: 22px;
   }
 
   .summary-grid {
